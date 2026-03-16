@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import { motion } from "framer-motion";
 import { 
   Database, 
@@ -43,7 +43,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-7xl md:text-[10rem] font-black mb-10 tracking-tighter leading-[0.85] lg:max-w-6xl"
+          className="text-5xl md:text-7xl lg:text-[10rem] font-black mb-10 tracking-tighter leading-[0.9] lg:max-w-6xl"
         >
           Kodla <br /> 
           <span className="text-gradient">Dünyayı Şekillendir</span>
@@ -53,7 +53,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
-          className="text-white/50 text-xl md:text-3xl max-w-4xl mb-16 leading-tight font-medium tracking-tight"
+          className="text-white/50 text-lg md:text-xl lg:text-3xl max-w-4xl mb-12 lg:mb-16 leading-tight font-medium tracking-tight px-4"
         >
           Sınırları zorlayan projeler, hatasız mimariler ve kullanıcıyı büyüleyen deneyimler. 
           Geleceği sadece beklemiyorum, onu her satırda yeniden inşa ediyorum.
@@ -63,15 +63,15 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="flex flex-wrap justify-center gap-8"
+          className="flex flex-col md:flex-row justify-center gap-6 lg:gap-8 w-full md:w-auto px-6"
         >
-          <a href="#projeler" className="px-12 py-6 bg-blue-600 rounded-2xl font-black hover:bg-blue-700 transition-all glow-blue text-xl tracking-tight uppercase">Portföyümü Gör</a>
-          <a href="mailto:info@berkaytikenoglu.com" className="px-12 py-6 glass rounded-2xl font-black hover:bg-white/5 transition-all text-xl tracking-tight uppercase">İletişime Geç</a>
+          <a href="#projeler" className="px-8 lg:px-12 py-5 lg:py-6 bg-blue-600 rounded-2xl font-black hover:bg-blue-700 transition-all glow-blue text-lg lg:text-xl tracking-tight uppercase no-underline">Portföyümü Gör</a>
+          <a href="mailto:info@berkaytikenoglu.com" className="px-8 lg:px-12 py-5 lg:py-6 glass rounded-2xl font-black hover:bg-white/5 transition-all text-lg lg:text-xl tracking-tight uppercase border border-white/10 no-underline">İletişime Geç</a>
         </motion.div>
       </section>
 
       {/* Stats Section - NEW */}
-      <section className="pb-32 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <section className="pb-24 lg:pb-32 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
         {[
           { label: "Yıllık Deneyim", value: "8+" },
           { label: "Başarılı Proje", value: "50+" },
@@ -83,10 +83,10 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="text-center glass p-8 rounded-3xl"
+            className="text-center glass p-6 lg:p-8 rounded-3xl"
           >
-            <div className="text-4xl md:text-6xl font-black text-gradient mb-2">{stat.value}</div>
-            <div className="text-white/40 text-xs font-bold uppercase tracking-widest">{stat.label}</div>
+            <div className="text-5xl lg:text-6xl font-black text-gradient mb-2">{stat.value}</div>
+            <div className="text-white/40 text-[10px] lg:text-xs font-bold uppercase tracking-widest">{stat.label}</div>
           </motion.div>
         ))}
       </section>
@@ -118,49 +118,49 @@ export default function Home() {
           <ProjectCard 
             id="01" 
             tag="Amiral Gemisi" 
-            title="GOP Yoklama Ecosystem" 
+            title="Yoklama Ecosystem" 
             desc="Kampüs yönetiminde dijital bir devrim. Binlerce öğrencinin anlık senkronizasyonunu yöneten, Dockerized mikroservis mimarisiyle saniyeler içinde ölçeklenen, rektörlük onay mekanizmalı devasa bir yazılım ekosistemi."
             techs={["Next.js 14", "Docker", "Node.js", "PostgreSQL"]}
             color="blue"
           />
           <ProjectCard 
             id="02" 
-            tag="2017 - Modern Era" 
-            title="ARMOYU (Aramızdaki Oyuncu)" 
-            desc="2017'den beri süregelen, on binlerce oyuncuyu tek bir çatı altında toplayan dev topluluk platformu. Real-time bildirimler, gelişmiş yayıncı entegrasyonları ve kullanıcı etkileşimlerini zirveye taşıyan hibrit mobil mimari."
+            tag="Kurucu & Lider" 
+            title="ARMOYU Mobile & Social" 
+            desc="2017'den beri süregelen, on binlerce oyuncuyu tek bir çatı altında toplayan dev topluluk platformu. Flutter tabanlı hibrit mimariyle tasarlanmış, real-time etkileşimleri ve topluluk dinamiklerini zirveye taşıyan bir başyapıt."
             techs={["Flutter", "Socket.IO", "Redis", "Nginx"]}
             color="teal"
           />
           <ProjectCard 
             id="03" 
-            tag="Mühendislik Harikası" 
-            title="Java Game & Physics Engine" 
-            desc="Saf Java ile sıfırdan inşa edilmiş, kendi fizik kurallarını ve render pipeline'ını barındıran kompleks bir oyun motoru. OOP prensiplerinin ve tasarım desenlerinin (Design Patterns) okul kitabı niteliğindeki uygulaması."
-            techs={["Java SE", "AWT/Swing", "Math & Physics"]}
+            tag="Backend & Integration" 
+            title="ARMOYU Server & Plugin" 
+            desc="Minecraft sunucuları ve web platformları arasında köprü kuran, Java tabanlı gelişmiş plugin ve API sistemi. Veri senkronizasyonu ve oyun içi ekonomileri yöneten yüksek performanslı bir altyapı."
+            techs={["Java", "API Design", "Game Integration"]}
             color="blue"
           />
           <ProjectCard 
             id="04" 
-            tag="Dart / Flutter" 
-            title="Feedback Station" 
-            desc="Kullanıcı geri bildirimlerini saniyeler içinde işleyen, çapraz platform esnekliğiyle tasarlanmış profesyonel bir feedback yönetim istasyonu. Modern UI/UX prensiplerinin mobil platformdaki yansıması."
-            techs={["Dart", "Flutter", "Clean Architecture"]}
+            tag="Game Dev & Physics" 
+            title="SpaceWar & Game Core" 
+            desc="Saf Java ile geliştirilmiş, fizik motoru ve mermi mekaniklerini sıfırdan barındıran SpaceWar oyunu. Matematiksel düşünce ve render optimizasyonlarının harmanlandığı teknik bir meydan okuma."
+            techs={["Java SE", "Physics Engine", "Math"]}
             color="teal"
           />
           <ProjectCard 
             id="05" 
-            tag="C# / .NET Core" 
-            title="Sistem Otomizasyonu" 
-            desc="Görsel programlama teknikleriyle masaüstü deneyimini birleştiren, kurumsal veri akışlarını yöneten yüksek performanslı bir otomasyon çözümü."
-            techs={["C#", ".NET Core", "SQL Server"]}
+            tag="Professional Tool" 
+            title="Feedback Station" 
+            desc="Kullanıcı geri bildirimlerini saniyeler içinde işleyen, çapraz platform esnekliğiyle tasarlanmış profesyonel bir feedback yönetim istasyonu. Modern UI/UX mimarisinin temiz kodla buluşma noktası."
+            techs={["Dart", "Flutter", "Clean Architecture"]}
             color="blue"
           />
           <ProjectCard 
             id="06" 
-            tag="Infrastructure" 
-            title="Zero-Latency Stream" 
-            desc="Nginx Load Balancing ve Reverse Proxy katmanlarıyla binlerce eş zamanlı isteği milisaniyeler içinde yöneten, durdurulamaz bir sunucu altyapısı."
-            techs={["Nginx Expert", "DevOps", "Auto Scaling"]}
+            tag="Core Components" 
+            title="ARMOYU Widgets" 
+            desc="Yüzlerce farklı platformda kullanılabilen, tekrar kullanılabilir (reusable) modern widget kütüphanesi. Tasarım sistemlerinin ve modüler mimarinin en uç örneği."
+            techs={["Dart", "Flutter", "Modular UI"]}
             color="teal"
           />
         </div>
@@ -236,18 +236,18 @@ function ProjectCard({ id, tag, title, desc, techs, color }) {
   return (
     <motion.div 
       whileHover={{ y: -10 }}
-      className={`glass-hover glass p-12 rounded-[3.5rem] relative overflow-hidden group cursor-default`}
+      className={`glass-hover glass p-8 lg:p-12 rounded-[2.5rem] lg:rounded-[3.5rem] relative overflow-hidden group cursor-default`}
     >
-      <div className="absolute top-0 right-0 p-12 opacity-5 text-[12rem] font-black italic pointer-events-none group-hover:opacity-10 transition-opacity">{id}</div>
-      <div className={`flex items-center gap-4 ${accentColor} mb-12 font-black tracking-[0.3em] uppercase text-xs`}>
-        <span className={`w-12 h-[3px] ${borderColor} ${glowClass}`}></span>
+      <div className="absolute top-0 right-0 p-8 lg:p-12 opacity-5 text-7xl lg:text-[12rem] font-black italic pointer-events-none group-hover:opacity-10 transition-opacity">{id}</div>
+      <div className={`flex items-center gap-4 ${accentColor} mb-8 lg:mb-12 font-black tracking-[0.3em] uppercase text-[10px] lg:text-xs`}>
+        <span className={`w-10 lg:w-12 h-[3px] ${borderColor} ${glowClass}`}></span>
         {tag}
       </div>
-      <h3 className="text-5xl font-black mb-8 tracking-tighter uppercase whitespace-normal leading-[1.1]">{title}</h3>
-      <p className="text-white/50 mb-12 text-xl leading-relaxed font-medium line-clamp-3 group-hover:text-white/80 transition-colors">{desc}</p>
-      <div className="flex flex-wrap gap-4">
+      <h3 className="text-3xl lg:text-5xl font-black mb-6 lg:mb-8 tracking-tighter uppercase whitespace-normal leading-[1.1]">{title}</h3>
+      <p className="text-white/50 mb-8 lg:mb-12 text-lg lg:text-xl leading-relaxed font-medium line-clamp-4 lg:line-clamp-3 group-hover:text-white/80 transition-colors">{desc}</p>
+      <div className="flex flex-wrap gap-2 lg:gap-4">
         {techs.map((t) => (
-          <span key={t} className="text-xs px-5 py-2 rounded-xl bg-white/5 border border-white/10 font-black tracking-widest uppercase">
+          <span key={t} className="text-[10px] lg:text-xs px-3 lg:px-5 py-2 rounded-xl bg-white/5 border border-white/10 font-black tracking-widest uppercase text-white/70">
             {t}
           </span>
         ))}

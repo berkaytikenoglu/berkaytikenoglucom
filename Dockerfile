@@ -1,17 +1,21 @@
-# Sahnede hız: Multi-stage build
-FROM node:18-slim AS builder
+# 1. Aşama: Build
+FROM node:18-alpine AS build-stage
+# Native modüller için gerekli kütüphaneleri ekle
+RUN apk add --no-cache libc6-compat
 WORKDIR /app
-# Bağımlılıkları ayrı katmanda kur (Cache için)
-COPY package*.json ./
-RUN npm install --prefer-offline --no-audit
 
-# Kodları kopyala ve build al
+# Hafıza ve hız optimizasyonu
+ENV NODE_OPTIONS="--max-old-space-size=4096"
+
+COPY package.json ./
+# Yarn kullanarak kur (Genelde daha stabil ve hızlıdır)
+RUN yarn install --network-timeout 600000
+
 COPY . .
 RUN npm run build
 
-# Final aşaması: Nginx
+# 2. Aşama: Nginx
 FROM nginx:alpine
-# build çıktısını (out) Nginx'e aktar
-COPY --from=builder /app/out /usr/share/nginx/html
+COPY --from=build-stage /app/out /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
