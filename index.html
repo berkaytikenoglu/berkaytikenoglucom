@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berkay Tikenoğlu | Yazılım Mühendisi & Sistem Mimarı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050505; color: white; }
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #3b82f6 50%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transform: translateY(-8px);
+        }
+        .glow { box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.4); }
+        .animate-slow-pulse { animation: pulse 10s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.4; } }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Arka Plan Efektleri -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/20 rounded-full blur-[120px] animate-slow-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-teal-600/10 rounded-full blur-[120px] animate-slow-pulse" style="animation-delay: 3s;"></div>
+    </div>
+
+    <main class="relative z-10 min-h-screen px-6 md:px-12 lg:px-24">
+        <!-- Navigasyon -->
+        <nav class="flex justify-between items-center py-8">
+            <div class="text-2xl font-extrabold tracking-tighter hover:text-blue-400 transition-colors cursor-pointer">BT.</div>
+            <div class="flex gap-8 text-sm font-semibold text-white/50 uppercase tracking-widest">
+                <a href="#projeler" class="hover:text-white transition-colors">Projeler</a>
+                <a href="#hakkimda" class="hover:text-white transition-colors">Hakkımda</a>
+                <a href="mailto:info@berkaytikenoglu.com" class="px-5 py-2 glass rounded-full hover:bg-white/5 transition-all">İletişim</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="pt-24 pb-32 flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full glass border-white/10 text-xs font-bold uppercase tracking-widest mb-10">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                Yeni projeler için müsait
+            </div>
+            
+            <h1 class="text-6xl md:text-9xl font-black mb-8 tracking-tighter leading-[0.9] lg:max-w-5xl">
+                Geleceğin Sistemlerini <br> 
+                <span class="text-gradient">İnşa Ediyorum</span>
+            </h1>
+
+            <p class="text-white/60 text-lg md:text-2xl max-w-3xl mb-14 leading-relaxed font-medium">
+                Sadece kod yazmıyorum; yüksek performanslı, ölçeklenebilir ve ikonik dijital mimariler tasarlıyorum. 
+                Sistemlerinizin her zaman bir adım önde olması için buradayım.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#projeler" class="px-10 py-5 bg-blue-600 rounded-2xl font-extrabold hover:bg-blue-700 transition-all glow text-lg tracking-tight">Projeleri Keşfet</a>
+                <a href="mailto:info@berkaytikenoglu.com" class="px-10 py-5 glass rounded-2xl font-extrabold hover:bg-white/5 transition-all text-lg tracking-tight">Tanışalım</a>
+            </div>
+        </section>
+
+        <!-- Projeler -->
+        <section id="projeler" class="py-32">
+            <div class="mb-20">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 tracking-tighter">İkonik <span class="text-blue-500 italic">Eserler</span></h2>
+                <p class="text-white/40 text-xl font-medium">Mühendislik ve estetiğin buluştuğu bazı çalışmalarım.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Yoklama App -->
+                <div class="glass p-10 rounded-[2.5rem] group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-5 text-9xl font-black italic">01</div>
+                    <div class="flex items-center gap-3 text-blue-500 mb-8 font-bold tracking-widest uppercase text-xs">
+                        <span class="w-8 h-[2px] bg-blue-500"></span>
+                        Amiral Gemisi Proje
+                    </div>
+                    <h3 class="text-4xl font-bold mb-6 tracking-tight">GOP Yoklama App</h3>
+                    <p class="text-white/60 mb-10 text-lg leading-relaxed font-medium">
+                        Üniversiteler için geliştirdiğim devrimsel yoklama sistemi. Real-time QR kod doğrulama, multi-role (Rektörden Öğrenciye) yönetim paneli ve tam otomasyon. Docker mimarisiyle saniyeler içinde ayağa kalkan, hatasız çalışan bir ekosistem.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mb-10">
+                        <span class="text-xs px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-bold">NEXT.JS 14</span>
+                        <span class="text-xs px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-bold">NODE.JS</span>
+                        <span class="text-xs px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-bold">DOCKER</span>
+                        <span class="text-xs px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-bold">POSTGRESQL</span>
+                    </div>
+                </div>
+
+                <!-- Stream Armoyu -->
+                <div class="glass p-10 rounded-[2.5rem] group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-5 text-9xl font-black italic">02</div>
+                    <div class="flex items-center gap-3 text-teal-400 mb-8 font-bold tracking-widest uppercase text-xs">
+                        <span class="w-8 h-[2px] bg-teal-400"></span>
+                        High-Performance
+                    </div>
+                    <h3 class="text-4xl font-bold mb-6 tracking-tight">Stream Armoyu</h3>
+                    <p class="text-white/60 mb-10 text-lg leading-relaxed font-medium">
+                        Canlı yayın ve topluluk yönetimi için optimize edilmiş yüksek trafikli platform. Nginx reverse proxy mimarisiyle sıfır gecikme (zero-latency) hedeflenerek tasarlandı. Modern arayüzü ve akıcı kullanıcı deneyimiyle fark yaratıyor.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mb-10">
+                        <span class="text-xs px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-bold">NGINX</span>
+                        <span class="text-xs px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-bold">REACT</span>
+                        <span class="text-xs px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-bold">REDIS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Diğer Projeler / Portföy -->
+            <div class="mt-10 glass p-10 rounded-[2.5rem] text-center max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold mb-4">Bu Portföy Sitem</h3>
+                <p class="text-white/60 text-lg mb-8">
+                    Şu an incelediğiniz bu site; hız, estetik ve modern teknolojilerin birleşimiyle tasarlandı. Glassmorphism tasarımı ve Next.js'in gücüyle sizin için en iyi karşılama ekranı.
+                </p>
+                <div class="inline-flex gap-4">
+                    <span class="font-bold text-blue-500">Premium Design</span>
+                    <span class="text-white/20">•</span>
+                    <span class="font-bold text-teal-400">Dynamic UI</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="py-24 text-center border-t border-white/5">
+            <h2 class="text-5xl font-black mb-10 tracking-tighter">Bir Sonraki Büyük <br> Projeyi <span class="text-blue-500">Birlikte Başlatalım</span></h2>
+            <div class="flex justify-center gap-10 mb-16">
+                <a href="#" class="text-white/40 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">LinkedIn</a>
+                <a href="#" class="text-white/40 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">GitHub</a>
+                <a href="mailto:info@berkaytikenoglu.com" class="text-white/40 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">Email</a>
+            </div>
+            <p class="text-white/20 text-xs font-bold uppercase tracking-[0.3em]">© 2026 Berkay Tikenoğlu • Sistem Mimarı</p>
+        </footer>
+    </main>
+</body>
+</html>
