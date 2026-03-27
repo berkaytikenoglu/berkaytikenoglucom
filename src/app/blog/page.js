@@ -5,9 +5,12 @@ import Footer from "../../components/Footer";
 import { motion } from "framer-motion";
 import { Calendar, User, ArrowRight } from "lucide-react";
 
+import Link from "next/link";
+
 export default function BlogPage() {
   const posts = [
     {
+      slug: "gelecegin-yazilim-mimarileri",
       title: "Geleceğin Yazılım Mimarileri: Mikroservisler ve Ötesi",
       excerpt: "Modern platformlarda ölçeklenebilirlik neden bu kadar kritik? Yoklama App örneği üzerinden derinlemesine bir bakış.",
       date: "15 Mart 2026",
@@ -16,6 +19,7 @@ export default function BlogPage() {
       image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800"
     },
     {
+      slug: "flutter-ile-real-time-topluluk-uygulamalari",
       title: "Flutter ile Real-time Topluluk Uygulamaları",
       excerpt: "ARMOYU Mobile projesinde karşılaştığımız zorluklar ve real-time veri senkronizasyonu için kullandığımız yöntemler.",
       date: "10 Mart 2026",
@@ -24,6 +28,7 @@ export default function BlogPage() {
       image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80&w=800"
     },
     {
+      slug: "docker-ve-cicd-otomatize-edilmis-gelecek",
       title: "Docker ve CI/CD: Otomatize Edilmiş Gelecek",
       excerpt: "Kendi sunucunda güvenli ve hızlı bir deployment akışı kurmak neden önemli? SSH'dan Runner'a geçiş hikayesi.",
       date: "5 Mart 2026",
@@ -74,9 +79,9 @@ export default function BlogPage() {
                 </div>
                 <h2 className="text-3xl font-black mb-6 tracking-tight leading-tight group-hover:text-blue-400 transition-colors uppercase">{post.title}</h2>
                 <p className="text-white/50 text-lg mb-8 leading-relaxed font-medium line-clamp-3">{post.excerpt}</p>
-                <a href="#" className="inline-flex items-center gap-2 text-white font-black uppercase tracking-widest text-sm hover:gap-4 transition-all no-underline">
+                <Link href={`/blog/${post.slug}`} className="inline-flex items-center gap-2 text-white font-black uppercase tracking-widest text-sm hover:gap-4 transition-all no-underline">
                   Devamını Oku <ArrowRight size={18} className="text-blue-500" />
-                </a>
+                </Link>
               </div>
             </motion.div>
           ))}
