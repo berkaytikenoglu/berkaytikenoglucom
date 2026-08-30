@@ -1,11 +1,51 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, ArrowRight, LogIn } from "lucide-react";
+import { Mail, Lock, User, ArrowRight, LogIn, AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setSuccess("Hesabınız başarıyla oluşturuldu! Yönlendiriliyorsunuz...");
+        setTimeout(() => {
+          router.push("/");
+          router.refresh();
+        }, 1200);
+      } else {
+        setError(data.error || "Kayıt işlemi başarısız oldu.");
+      }
+    } catch (err) {
+      setError("Bağlantı hatası oluştu. Lütfen tekrar deneyin.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="relative z-10 min-h-screen px-6 md:px-12 lg:px-24">
       {/* Dynamic Background */}
@@ -24,20 +64,37 @@ export default function RegisterPage() {
         >
           <div className="absolute bottom-0 left-0 w-32 h-32 bg-teal-600/10 blur-3xl -z-10"></div>
           
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <h1 className="text-4xl md:text-5xl font-black mb-4 tracking-tighter uppercase italic text-blue-500">Kayıt <span className="text-white">Ol</span></h1>
             <p className="text-white/40 font-medium">Birlikte dünyayı şekillendirelim.</p>
           </div>
 
-          <form className="space-y-6">
+          {error && (
+            <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center gap-3 text-red-400 text-sm font-semibold">
+              <AlertCircle size={18} className="shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {success && (
+            <div className="mb-6 p-4 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center gap-3 text-teal-400 text-sm font-semibold">
+              <CheckCircle2 size={18} className="shrink-0" />
+              <span>{success}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <label className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-4">Ad Soyad</label>
               <div className="relative group">
                 <User className="absolute left-5 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors" size={20} />
                 <input 
                   type="text" 
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder="Berkay Tikenoğlu" 
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-14 pr-6 text-white placeholder:text-white/10 focus:outline-none focus:border-blue-500/50 transition-all font-medium"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-14 pr-6 text-white placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 transition-all font-medium"
                 />
               </div>
             </div>
@@ -48,8 +105,11 @@ export default function RegisterPage() {
                 <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors" size={20} />
                 <input 
                   type="email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="info@example.com" 
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-14 pr-6 text-white placeholder:text-white/10 focus:outline-none focus:border-blue-500/50 transition-all font-medium"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-14 pr-6 text-white placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 transition-all font-medium"
                 />
               </div>
             </div>
@@ -60,14 +120,30 @@ export default function RegisterPage() {
                 <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-500 transition-colors" size={20} />
                 <input 
                   type="password" 
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••" 
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-14 pr-6 text-white placeholder:text-white/10 focus:outline-none focus:border-blue-500/50 transition-all font-medium"
+                  required
+                  minLength={6}
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-14 pr-6 text-white placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 transition-all font-medium"
                 />
               </div>
             </div>
 
-            <button className="w-full py-6 bg-blue-600 rounded-2xl font-black text-lg uppercase tracking-tight hover:bg-blue-700 transition-all glow-blue mt-8 flex items-center justify-center gap-3">
-              Hesap Oluştur <ArrowRight size={22} />
+            <button 
+              type="submit"
+              disabled={loading}
+              className="w-full py-6 bg-blue-600 disabled:opacity-50 rounded-2xl font-black text-lg uppercase tracking-tight hover:bg-blue-700 transition-all glow-blue mt-8 flex items-center justify-center gap-3 cursor-pointer"
+            >
+              {loading ? (
+                <>
+                  <Loader2 size={22} className="animate-spin" /> Hesap Oluşturuluyor...
+                </>
+              ) : (
+                <>
+                  Hesap Oluştur <ArrowRight size={22} />
+                </>
+              )}
             </button>
           </form>
 

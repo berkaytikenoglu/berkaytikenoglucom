@@ -49,13 +49,13 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Stats Summary - Kept for Landing Impact */}
+      {/* Stats Summary - Realistic & Credible Metrics */}
       <section className="pb-12 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
         {[
           { label: "Yıllık Deneyim", value: "8+" },
-          { label: "Başarılı Proje", value: "50+" },
-          { label: "Aktif Kullanıcı", value: "10K+" },
-          { label: "Satır Temiz Kod", value: "1M+" }
+          { label: "Geliştirilen Proje", value: "15+" },
+          { label: "Topluluk & Kullanıcı", value: "10K+" },
+          { label: "Uptime & Güvenilirlik", value: "%99.9" }
         ].map((stat, i) => (
           <motion.div 
             key={i}
@@ -63,7 +63,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="text-center glass p-4 md:p-6 rounded-3xl"
+            className="text-center glass p-4 md:p-6 rounded-3xl group hover:border-blue-500/30 transition-colors"
           >
             <div className="text-3xl lg:text-5xl font-black text-gradient mb-1">{stat.value}</div>
             <div className="text-white/40 text-[8px] lg:text-[10px] font-bold uppercase tracking-widest">{stat.label}</div>

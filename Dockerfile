@@ -1,21 +1,39 @@
-# 1. Aşama: Build
-FROM node:18-alpine AS build-stage
-# Native modüller için gerekli kütüphaneleri ekle
-RUN apk add --no-cache libc6-compat
+# Çok Aşamalı Dockerfile (Next.js SSR + Prisma)
+FROM node:18-alpine AS base
 WORKDIR /app
+RUN apk add --no-cache libc6-compat openssl
 
-# Hafıza ve hız optimizasyonu
-ENV NODE_OPTIONS="--max-old-space-size=4096"
+# 1. Bağımlılıklar Aşaması
+FROM base AS deps
+COPY package.json package-lock.json* ./
+COPY prisma ./prisma/
+RUN npm ci
 
-COPY package.json ./
-# Yarn kullanarak kur (Genelde daha stabil ve hızlıdır)
-RUN yarn install --network-timeout 600000
-
+# 2. Derleme Aşaması
+FROM base AS builder
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+ENV NEXT_TELEMETRY_DISABLED 1
+RUN npx prisma generate
 RUN npm run build
 
-# 2. Aşama: Nginx
-FROM nginx:alpine
-COPY --from=build-stage /app/out /usr/share/nginx/html
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+# 3. Çalıştırma Aşaması (Runner)
+FROM base AS runner
+ENV NODE_ENV production
+ENV NEXT_TELEMETRY_DISABLED 1
+ENV PORT 3000
+ENV HOSTNAME "0.0.0.0"
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/.next ./.next
+
+USER nextjs
+EXPOSE 3000
+
+CMD ["npm", "start"]

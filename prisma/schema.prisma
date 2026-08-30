@@ -1,0 +1,64 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ProjectCategory {
+  PROJECT
+  LIBRARY
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  name         String?
+  passwordHash String
+  role         Role      @default(USER)
+  avatar       String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  posts        Post[]
+}
+
+model Project {
+  id          String          @id @default(uuid())
+  title       String          @unique
+  slug        String          @unique
+  tag         String
+  desc        String
+  techs       String[]
+  color       String          @default("blue")
+  image       String?
+  link        String?
+  github      String?
+  category    ProjectCategory @default(PROJECT)
+  order       Int             @default(0)
+  isFeatured  Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model Post {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  title     String
+  excerpt   String
+  content   String   @db.Text
+  category  String
+  image     String?
+  published Boolean  @default(true)
+  authorId  String?
+  author    User?    @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
