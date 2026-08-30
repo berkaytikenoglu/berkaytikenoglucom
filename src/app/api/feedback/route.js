@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { userName, userEmail, rating, comment, pageUrl } = body;
+    const { userName, userEmail, rating, comment, pageUrl, projectId, projectTitle } = body;
 
     if (!comment) {
       return NextResponse.json(
@@ -23,7 +23,12 @@ export async function POST(request) {
         rating: typeof rating === 'number' ? Math.min(5, Math.max(1, rating)) : 5,
         comment: comment.trim(),
         pageUrl: pageUrl || '/',
+        projectId: projectId && projectId !== 'general' ? projectId : null,
+        projectTitle: projectTitle?.trim() || 'Genel Web Sitesi',
         isApproved: true,
+      },
+      include: {
+        project: true,
       },
     });
 
@@ -46,6 +51,7 @@ export async function GET() {
   try {
     const feedbacks = await prisma.feedback.findMany({
       orderBy: { createdAt: 'desc' },
+      include: { project: true },
     });
 
     return NextResponse.json({ success: true, data: feedbacks });

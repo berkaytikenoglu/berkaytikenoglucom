@@ -17,8 +17,16 @@ export async function GET() {
       prisma.project.findMany({ orderBy: { hits: 'desc' } }).catch(() => []),
       prisma.contactMessage.count().catch(() => 0),
       prisma.contactMessage.count({ where: { isRead: false } }).catch(() => 0),
-      prisma.feedback.findMany({ orderBy: { createdAt: 'desc' }, take: 10 }).catch(() => []),
-      prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' }, take: 10 }).catch(() => []),
+      prisma.feedback.findMany({ 
+        orderBy: { createdAt: 'desc' }, 
+        include: { project: true },
+        take: 30 
+      }).catch(() => []),
+      prisma.contactMessage.findMany({ 
+        orderBy: { createdAt: 'desc' }, 
+        include: { project: true },
+        take: 30 
+      }).catch(() => []),
     ]);
 
     const totalHits = projects.reduce((acc, p) => acc + (p.hits || 0), 0);

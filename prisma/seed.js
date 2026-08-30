@@ -115,12 +115,14 @@ async function main() {
     },
   ];
 
+  const createdProjects = {};
   for (const proj of initialProjects) {
-    await prisma.project.upsert({
+    const p = await prisma.project.upsert({
       where: { slug: proj.slug },
       update: proj,
       create: proj,
     });
+    createdProjects[p.slug] = p;
   }
   console.log(`✅ ${initialProjects.length} adet proje başarıyla veritabanına eklendi/güncellendi.`);
 
@@ -131,6 +133,8 @@ async function main() {
       email: 'ahmet.yilmaz@techcorp.com',
       subject: 'Mobil Uygulama Mimarisi Danışmanlığı',
       message: 'Merhaba Berkay Bey, şirketimizin yeni fintech projesinde Flutter & mikroservis mimarisi kurmak istiyoruz. Müsait olduğunuzda bir toplantı ayarlayabilir miyiz?',
+      projectId: createdProjects['armoyu-mobile']?.id || null,
+      projectTitle: 'ARMOYU Mobile',
       isRead: false,
     },
     {
@@ -138,6 +142,8 @@ async function main() {
       email: 'zeynep.kaya@edustart.io',
       subject: 'BenimDersim Projesi Hakkında',
       message: 'BenimDersim projesindeki gamification ve flashcard mekaniklerini çok beğendik. Tebrik ederiz!',
+      projectId: createdProjects['benimdersim']?.id || null,
+      projectTitle: 'BenimDersim',
       isRead: true,
     },
   ];
@@ -150,7 +156,7 @@ async function main() {
       await prisma.contactMessage.create({ data: msg });
     }
   }
-  console.log('✅ Örnek iletişim mesajları eklendi.');
+  console.log('✅ Örnek iletişim mesajları projelerle ilişkilendirildi.');
 
   // 4. Örnek Geri Bildirimler
   const sampleFeedbacks = [
@@ -160,14 +166,28 @@ async function main() {
       rating: 5,
       comment: 'Yoklama Ecosystem arayüzü ve hızı inanılmaz akıcı. Tebrikler!',
       pageUrl: '/projects',
+      projectId: createdProjects['yoklama-ecosystem']?.id || null,
+      projectTitle: 'Yoklama Ecosystem',
+      isApproved: true,
+    },
+    {
+      userName: 'Elif Şahin',
+      userEmail: 'elif@edutech.com',
+      rating: 5,
+      comment: 'BenimDersim quiz arenasında soru çözmek gerçekten bağımlılık yapıyor, harika bir eğitim projesi.',
+      pageUrl: 'https://benimdersim.berkaytikenoglu.com',
+      projectId: createdProjects['benimdersim']?.id || null,
+      projectTitle: 'BenimDersim',
       isApproved: true,
     },
     {
       userName: 'Selin Demir',
       userEmail: 'selin@design.co',
       rating: 5,
-      comment: 'Karanlık tema ve glassmorphism tasarımı çok modern olmuş.',
+      comment: 'Karanlık tema ve glassmorphism tasarımı çok modern ve zarif olmuş.',
       pageUrl: '/',
+      projectId: null,
+      projectTitle: 'Genel Web Sitesi Deneyimi',
       isApproved: true,
     },
   ];
@@ -180,7 +200,7 @@ async function main() {
       await prisma.feedback.create({ data: fb });
     }
   }
-  console.log('✅ Örnek geri bildirimler eklendi.');
+  console.log('✅ Örnek geri bildirimler projelerle ilişkilendirildi.');
 
   console.log('🎉 Veritabanı tohumlama tamamlandı!');
 }

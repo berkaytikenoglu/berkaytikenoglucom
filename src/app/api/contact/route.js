@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, email, subject, message } = body;
+    const { name, email, subject, message, projectId, projectTitle } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -22,6 +22,11 @@ export async function POST(request) {
         email: email.trim().toLowerCase(),
         subject: subject?.trim() || 'İletişim Talebi',
         message: message.trim(),
+        projectId: projectId && projectId !== 'general' ? projectId : null,
+        projectTitle: projectTitle?.trim() || 'Genel Konu',
+      },
+      include: {
+        project: true,
       },
     });
 
@@ -44,6 +49,7 @@ export async function GET() {
   try {
     const messages = await prisma.contactMessage.findMany({
       orderBy: { createdAt: 'desc' },
+      include: { project: true },
     });
 
     return NextResponse.json({

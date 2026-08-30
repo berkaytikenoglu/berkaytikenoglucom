@@ -10,16 +10,15 @@ import {
   Star, 
   Eye, 
   TrendingUp, 
-  CheckCircle, 
   Clock, 
   Trash2, 
   RefreshCw, 
   ShieldCheck, 
   ExternalLink,
-  Users,
   Inbox,
   Filter,
   Check,
+  Layers,
   Sparkles
 } from "lucide-react";
 import Link from "next/link";
@@ -28,6 +27,7 @@ export default function AdminDashboardPage() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("hits"); // "hits" | "messages" | "feedbacks"
+  const [selectedProjectFilter, setSelectedProjectFilter] = useState("ALL");
   const [actionLoading, setActionLoading] = useState(false);
 
   const fetchStats = async () => {
@@ -88,13 +88,29 @@ export default function AdminDashboardPage() {
     totalHits: 16640,
     totalMessages: 2,
     unreadMessages: 1,
-    totalFeedbacks: 2,
+    totalFeedbacks: 3,
     avgRating: "5.0",
   };
 
   const projects = stats?.projects || [];
-  const messages = stats?.messages || [];
-  const feedbacks = stats?.feedbacks || [];
+  const rawMessages = stats?.messages || [];
+  const rawFeedbacks = stats?.feedbacks || [];
+
+  const filteredMessages = selectedProjectFilter === "ALL"
+    ? rawMessages
+    : rawMessages.filter(
+        (m) =>
+          m.projectId === selectedProjectFilter ||
+          m.projectTitle?.toLowerCase() === selectedProjectFilter.toLowerCase()
+      );
+
+  const filteredFeedbacks = selectedProjectFilter === "ALL"
+    ? rawFeedbacks
+    : rawFeedbacks.filter(
+        (f) =>
+          f.projectId === selectedProjectFilter ||
+          f.projectTitle?.toLowerCase() === selectedProjectFilter.toLowerCase()
+      );
 
   const maxHits = projects.length > 0 ? Math.max(...projects.map((p) => p.hits || 0)) : 5000;
 
@@ -124,7 +140,7 @@ export default function AdminDashboardPage() {
               Platform <span className="text-blue-500 italic">Analitik & Yönetim</span>
             </h1>
             <p className="text-white/40 text-lg md:text-xl font-medium mt-2">
-              Proje hitleri, ziyaretçi geri bildirimleri ve gelen iletişim taleplerini anlık takip edin.
+              Proje hitleri, geri bildirimler ve gelen iletişim isteklerini gerçek zamanlı takip edin.
             </p>
           </div>
 
@@ -200,7 +216,7 @@ export default function AdminDashboardPage() {
             {summary.avgRating} <span className="text-lg text-yellow-400">★</span>
           </div>
           <div className="text-xs font-medium text-white/40">
-            {summary.totalFeedbacks} Onaylı Yorum & Değerlendirme
+            {summary.totalFeedbacks} Proje & Site Değerlendirmesi
           </div>
         </motion.div>
 
@@ -212,7 +228,7 @@ export default function AdminDashboardPage() {
           className="glass p-6 md:p-8 rounded-[2rem] border border-white/10 relative overflow-hidden group hover:border-blue-500/40 transition-all"
         >
           <div className="flex items-center justify-between mb-4">
-            <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Aktif Projeler</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Kayıtlı Projeler</span>
             <div className="p-3 glass rounded-xl text-blue-400"><BarChart3 size={20} /></div>
           </div>
           <div className="text-3xl md:text-4xl font-black text-white mb-2">
@@ -226,40 +242,62 @@ export default function AdminDashboardPage() {
 
       {/* Tabs Navigation */}
       <section className="mb-8">
-        <div className="flex flex-wrap gap-3 p-1.5 glass rounded-2xl border-white/10">
-          <button
-            onClick={() => setActiveTab("hits")}
-            className={`flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeTab === "hits"
-                ? "bg-blue-600 text-white shadow-lg glow-blue"
-                : "text-white/50 hover:text-white hover:bg-white/5"
-            }`}
-          >
-            <BarChart3 size={16} /> Proje Hitleri & İstatistikler
-          </button>
-          <button
-            onClick={() => setActiveTab("messages")}
-            className={`flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeTab === "messages"
-                ? "bg-blue-600 text-white shadow-lg glow-blue"
-                : "text-white/50 hover:text-white hover:bg-white/5"
-            }`}
-          >
-            <Inbox size={16} /> İletişim İstekleri ({messages.length})
-            {summary.unreadMessages > 0 && (
-              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-            )}
-          </button>
-          <button
-            onClick={() => setActiveTab("feedbacks")}
-            className={`flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeTab === "feedbacks"
-                ? "bg-blue-600 text-white shadow-lg glow-blue"
-                : "text-white/50 hover:text-white hover:bg-white/5"
-            }`}
-          >
-            <MessageSquare size={16} /> Geri Bildirimler ({feedbacks.length})
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-3 p-1.5 glass rounded-2xl border-white/10">
+            <button
+              onClick={() => setActiveTab("hits")}
+              className={`flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                activeTab === "hits"
+                  ? "bg-blue-600 text-white shadow-lg glow-blue"
+                  : "text-white/50 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <BarChart3 size={16} /> Proje Hitleri & İstatistikler
+            </button>
+            <button
+              onClick={() => setActiveTab("messages")}
+              className={`flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                activeTab === "messages"
+                  ? "bg-blue-600 text-white shadow-lg glow-blue"
+                  : "text-white/50 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <Inbox size={16} /> İletişim İstekleri ({rawMessages.length})
+              {summary.unreadMessages > 0 && (
+                <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              )}
+            </button>
+            <button
+              onClick={() => setActiveTab("feedbacks")}
+              className={`flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                activeTab === "feedbacks"
+                  ? "bg-blue-600 text-white shadow-lg glow-blue"
+                  : "text-white/50 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <MessageSquare size={16} /> Geri Bildirimler ({rawFeedbacks.length})
+            </button>
+          </div>
+
+          {/* Project Filter Selection Box */}
+          {(activeTab === "messages" || activeTab === "feedbacks") && (
+            <div className="flex items-center gap-2 glass px-4 py-2 rounded-2xl border-white/10">
+              <Filter size={14} className="text-teal-400" />
+              <span className="text-[11px] font-bold uppercase text-white/40">Filtre:</span>
+              <select
+                value={selectedProjectFilter}
+                onChange={(e) => setSelectedProjectFilter(e.target.value)}
+                className="bg-transparent text-white text-xs font-bold focus:outline-none cursor-pointer"
+              >
+                <option value="ALL" className="bg-[#161b22]">Tüm Projeler</option>
+                {projects.map((p) => (
+                  <option key={p.id || p.slug} value={p.title} className="bg-[#161b22]">
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
       </section>
 
@@ -273,7 +311,7 @@ export default function AdminDashboardPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <h2 className="text-2xl font-black uppercase tracking-tight">Proje Popülaritesi & Hit Grafiği</h2>
-              <p className="text-white/40 text-sm font-medium mt-1">Ziyaretçilerin en çok ilgi gösterdiği projeler ve görüntülenme sayıları.</p>
+              <p className="text-white/40 text-sm font-medium mt-1">Ziyaretçilerin en çok ilgi gösterdiği projeler ve veritabanı hit sayıları.</p>
             </div>
             <Link
               href="/projects"
@@ -339,7 +377,7 @@ export default function AdminDashboardPage() {
         </motion.section>
       )}
 
-      {/* Tab Content 2: Contact Messages */}
+      {/* Tab Content 2: Contact Messages with Project Badges */}
       {activeTab === "messages" && (
         <motion.section
           initial={{ opacity: 0, y: 10 }}
@@ -349,18 +387,18 @@ export default function AdminDashboardPage() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl font-black uppercase tracking-tight">İletişim Talepleri & Mesaj Kutusu</h2>
-              <p className="text-white/40 text-sm font-medium mt-1">Ziyaretçilerden gelen iş birliği, danışmanlık ve sorular.</p>
+              <p className="text-white/40 text-sm font-medium mt-1">Ziyaretçilerden gelen proje teklifleri, danışmanlık ve sorular.</p>
             </div>
           </div>
 
-          {messages.length === 0 ? (
+          {filteredMessages.length === 0 ? (
             <div className="text-center py-16 text-white/40">
               <Mail size={48} className="mx-auto mb-4 opacity-20" />
-              <p className="text-lg font-bold">Henüz gelen bir iletişim talebi bulunmuyor.</p>
+              <p className="text-lg font-bold">Bu filtreye uygun iletişim talebi bulunmuyor.</p>
             </div>
           ) : (
             <div className="space-y-4">
-              {messages.map((msg) => (
+              {filteredMessages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`p-6 md:p-8 rounded-2xl border transition-all ${
@@ -371,7 +409,7 @@ export default function AdminDashboardPage() {
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                     <div>
-                      <div className="flex items-center gap-3 mb-1">
+                      <div className="flex flex-wrap items-center gap-3 mb-1">
                         <span className="font-black text-lg text-white">{msg.name}</span>
                         <a
                           href={`mailto:${msg.email}`}
@@ -379,6 +417,11 @@ export default function AdminDashboardPage() {
                         >
                           {msg.email}
                         </a>
+                        {/* Project Badge */}
+                        <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30 flex items-center gap-1">
+                          <Layers size={10} />
+                          {msg.project?.title || msg.projectTitle || "Genel Konu"}
+                        </span>
                         {!msg.isRead && (
                           <span className="text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full bg-blue-500 text-white">
                             Yeni
@@ -428,7 +471,7 @@ export default function AdminDashboardPage() {
         </motion.section>
       )}
 
-      {/* Tab Content 3: Feedbacks */}
+      {/* Tab Content 3: Feedbacks with Project Badges */}
       {activeTab === "feedbacks" && (
         <motion.section
           initial={{ opacity: 0, y: 10 }}
@@ -438,22 +481,28 @@ export default function AdminDashboardPage() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl font-black uppercase tracking-tight">Kullanıcı Geri Bildirimleri & Değerlendirmeler</h2>
-              <p className="text-white/40 text-sm font-medium mt-1">Kullanıcıların site deneyimi hakkındaki görüş ve puanları.</p>
+              <p className="text-white/40 text-sm font-medium mt-1">Ziyaretçilerin seçtiği projelere veya web sitesine yönelik görüşleri.</p>
             </div>
           </div>
 
-          {feedbacks.length === 0 ? (
+          {filteredFeedbacks.length === 0 ? (
             <div className="text-center py-16 text-white/40">
               <MessageSquare size={48} className="mx-auto mb-4 opacity-20" />
-              <p className="text-lg font-bold">Henüz bir geri bildirim bulunmuyor.</p>
+              <p className="text-lg font-bold">Bu filtreye uygun bir geri bildirim bulunmuyor.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {feedbacks.map((fb) => (
+              {filteredFeedbacks.map((fb) => (
                 <div key={fb.id} className="p-6 md:p-8 glass rounded-2xl border border-white/10 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-black text-white text-base">{fb.userName || "Anonim"}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="font-black text-white text-base">{fb.userName || "Anonim"}</span>
+                        {/* Project Badge */}
+                        <span className="text-[9px] font-black uppercase px-2.5 py-0.5 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">
+                          {fb.project?.title || fb.projectTitle || "Genel Deneyim"}
+                        </span>
+                      </div>
                       <div className="flex gap-1 text-yellow-400">
                         {Array.from({ length: fb.rating || 5 }).map((_, i) => (
                           <span key={i}>★</span>
@@ -465,7 +514,7 @@ export default function AdminDashboardPage() {
                     </p>
                   </div>
                   <div className="flex items-center justify-between pt-4 border-t border-white/5 text-[11px] text-white/40">
-                    <span>{fb.pageUrl || "/"}</span>
+                    <span className="truncate max-w-[200px]">{fb.pageUrl || "/"}</span>
                     <span>{new Date(fb.createdAt).toLocaleDateString("tr-TR")}</span>
                   </div>
                 </div>
