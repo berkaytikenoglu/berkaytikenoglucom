@@ -43,9 +43,31 @@ model Project {
   github      String?
   category    ProjectCategory @default(PROJECT)
   order       Int             @default(0)
+  hits        Int             @default(0)
   isFeatured  Boolean         @default(true)
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Feedback {
+  id         String   @id @default(uuid())
+  userName   String?
+  userEmail  String?
+  rating     Int      @default(5)
+  comment    String   @db.Text
+  pageUrl    String?
+  isApproved Boolean  @default(true)
+  createdAt  DateTime @default(now())
 }
 
 model Post {

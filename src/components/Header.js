@@ -16,6 +16,7 @@ export default function Header() {
     { name: "Projeler", href: "/projects" },
     { name: "Hakkımda", href: "/about" },
     { name: "Blog", href: "/blog" },
+    { name: "İletişim", href: "/contact" },
   ];
 
   const checkAuth = async () => {
@@ -72,12 +73,15 @@ export default function Header() {
         <div className="flex items-center gap-2 ml-2">
           {!loading && currentUser ? (
             <div className="flex items-center gap-3">
+              <Link
+                href="/admin"
+                className="flex items-center gap-1.5 px-3 py-1.5 glass rounded-xl border border-teal-500/30 text-teal-400 hover:bg-teal-500/10 transition-all text-[10px] md:text-xs font-black uppercase no-underline"
+              >
+                <ShieldCheck size={14} className="text-teal-400" />
+                <span>Panel</span>
+              </Link>
               <div className="flex items-center gap-2 px-3 py-1.5 glass rounded-xl border border-white/10 text-white text-[10px] md:text-xs">
-                {currentUser.role === "ADMIN" ? (
-                  <ShieldCheck size={14} className="text-teal-400" />
-                ) : (
-                  <User size={14} className="text-blue-400" />
-                )}
+                <User size={14} className="text-blue-400" />
                 <span className="font-bold truncate max-w-[100px] md:max-w-[140px]">{currentUser.name || currentUser.email.split('@')[0]}</span>
               </div>
               <button

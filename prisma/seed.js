@@ -20,7 +20,7 @@ async function main() {
   });
   console.log('✅ Admin kullanıcısı hazır:', admin.email);
 
-  // 2. Projeler
+  // 2. Projeler ve Hit Değerleri
   const initialProjects = [
     {
       slug: 'benimdersim',
@@ -33,6 +33,7 @@ async function main() {
       link: 'benimdersim.berkaytikenoglu.com',
       category: 'PROJECT',
       order: 1,
+      hits: 1420,
       isFeatured: true,
     },
     {
@@ -46,6 +47,7 @@ async function main() {
       link: 'yoklama.berkaytikenoglu.com',
       category: 'PROJECT',
       order: 2,
+      hits: 3890,
       isFeatured: true,
     },
     {
@@ -59,6 +61,7 @@ async function main() {
       link: 'aramizdakioyuncu.com',
       category: 'PROJECT',
       order: 3,
+      hits: 5210,
       isFeatured: true,
     },
     {
@@ -70,6 +73,7 @@ async function main() {
       color: 'teal',
       category: 'PROJECT',
       order: 4,
+      hits: 940,
       isFeatured: true,
     },
     {
@@ -81,6 +85,7 @@ async function main() {
       color: 'blue',
       category: 'PROJECT',
       order: 5,
+      hits: 1120,
       isFeatured: true,
     },
     {
@@ -93,6 +98,7 @@ async function main() {
       image: '/projects/armoyu_server.png',
       category: 'LIBRARY',
       order: 10,
+      hits: 2310,
       isFeatured: true,
     },
     {
@@ -104,6 +110,7 @@ async function main() {
       color: 'teal',
       category: 'LIBRARY',
       order: 11,
+      hits: 1750,
       isFeatured: true,
     },
   ];
@@ -116,6 +123,64 @@ async function main() {
     });
   }
   console.log(`✅ ${initialProjects.length} adet proje başarıyla veritabanına eklendi/güncellendi.`);
+
+  // 3. Örnek İletişim İstekleri (Gelen Kutusu)
+  const sampleMessages = [
+    {
+      name: 'Ahmet Yılmaz',
+      email: 'ahmet.yilmaz@techcorp.com',
+      subject: 'Mobil Uygulama Mimarisi Danışmanlığı',
+      message: 'Merhaba Berkay Bey, şirketimizin yeni fintech projesinde Flutter & mikroservis mimarisi kurmak istiyoruz. Müsait olduğunuzda bir toplantı ayarlayabilir miyiz?',
+      isRead: false,
+    },
+    {
+      name: 'Zeynep Kaya',
+      email: 'zeynep.kaya@edustart.io',
+      subject: 'BenimDersim Projesi Hakkında',
+      message: 'BenimDersim projesindeki gamification ve flashcard mekaniklerini çok beğendik. Tebrik ederiz!',
+      isRead: true,
+    },
+  ];
+
+  for (const msg of sampleMessages) {
+    const existing = await prisma.contactMessage.findFirst({
+      where: { email: msg.email, subject: msg.subject },
+    });
+    if (!existing) {
+      await prisma.contactMessage.create({ data: msg });
+    }
+  }
+  console.log('✅ Örnek iletişim mesajları eklendi.');
+
+  // 4. Örnek Geri Bildirimler
+  const sampleFeedbacks = [
+    {
+      userName: 'Mert Aksoy',
+      userEmail: 'mert@aksoy.dev',
+      rating: 5,
+      comment: 'Yoklama Ecosystem arayüzü ve hızı inanılmaz akıcı. Tebrikler!',
+      pageUrl: '/projects',
+      isApproved: true,
+    },
+    {
+      userName: 'Selin Demir',
+      userEmail: 'selin@design.co',
+      rating: 5,
+      comment: 'Karanlık tema ve glassmorphism tasarımı çok modern olmuş.',
+      pageUrl: '/',
+      isApproved: true,
+    },
+  ];
+
+  for (const fb of sampleFeedbacks) {
+    const existing = await prisma.feedback.findFirst({
+      where: { userEmail: fb.userEmail, comment: fb.comment },
+    });
+    if (!existing) {
+      await prisma.feedback.create({ data: fb });
+    }
+  }
+  console.log('✅ Örnek geri bildirimler eklendi.');
 
   console.log('🎉 Veritabanı tohumlama tamamlandı!');
 }
