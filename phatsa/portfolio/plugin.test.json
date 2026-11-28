@@ -1,0 +1,14 @@
+{
+  "setup": "INSERT INTO contact_messages (name, email, message) VALUES ('A', 'a@ornek.com', 'merhaba'); INSERT INTO feedbacks (comment) VALUES ('güzel');",
+  "cases": [
+    { "name": "sunucu mesaj ekler", "key": "secret", "sql": "INSERT INTO contact_messages (name, email, message) VALUES ('B', 'b@ornek.com', 'selam')", "rows": 0 },
+    { "name": "sunucu geri bildirim ekler", "key": "secret", "sql": "INSERT INTO feedbacks (comment, rating) VALUES ('iyi', 4)", "rows": 0 },
+    { "name": "tarayıcı anahtarı mesaj ekleyemez", "sql": "INSERT INTO contact_messages (name, email, message) VALUES ('C', 'c@ornek.com', 'x')", "error": true },
+    { "name": "giriş yapmış kullanıcı mesaj ekleyemez", "as": "usr-a", "sql": "INSERT INTO feedbacks (comment) VALUES ('x')", "error": true },
+    { "name": "misafir mesajları görmez", "as": null, "sql": "SELECT * FROM contact_messages", "rows": 0 },
+    { "name": "kullanıcı geri bildirimleri görmez", "as": "usr-a", "sql": "SELECT * FROM feedbacks", "rows": 0 },
+    { "name": "sunucu okundu işaretleyemez", "key": "secret", "sql": "INSERT INTO contact_messages (name, email, message, is_read) VALUES ('D', 'd@ornek.com', 'x', true) RETURNING is_read", "expect": [{ "is_read": false }] },
+    { "name": "sunucu mesajı güncelleyemez", "key": "secret", "sql": "UPDATE contact_messages SET is_read = true", "rows": 0 },
+    { "name": "sunucu mesajı silemez", "key": "secret", "sql": "DELETE FROM contact_messages", "rows": 0 }
+  ]
+}

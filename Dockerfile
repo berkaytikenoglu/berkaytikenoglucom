@@ -1,12 +1,11 @@
-# Çok Aşamalı Dockerfile (Next.js SSR + Prisma)
+# Çok Aşamalı Dockerfile (Next.js SSR)
 FROM node:18-alpine AS base
 WORKDIR /app
-RUN apk add --no-cache libc6-compat openssl
+RUN apk add --no-cache libc6-compat
 
 # 1. Bağımlılıklar Aşaması
 FROM base AS deps
 COPY package.json package-lock.json* ./
-COPY prisma ./prisma/
 RUN npm ci
 
 # 2. Derleme Aşaması
@@ -14,7 +13,6 @@ FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED 1
-RUN npx prisma generate
 RUN npm run build
 
 # 3. Çalıştırma Aşaması (Runner)
@@ -28,10 +26,9 @@ RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/.next ./.next
+COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
 
 USER nextjs
 EXPOSE 3000

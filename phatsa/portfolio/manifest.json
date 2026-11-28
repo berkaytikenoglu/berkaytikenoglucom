@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "id": "com.berkaytikenoglu.portfolio",
+  "name": {
+    "tr": "Portföy Gelen Kutusu",
+    "en": "Portfolio Inbox"
+  },
+  "version": "1.0.0",
+  "description": {
+    "tr": "berkaytikenoglu.com iletişim formu mesajları ve ziyaretçi geri bildirimleri.",
+    "en": "Contact form messages and visitor feedback for berkaytikenoglu.com."
+  },
+  "releaseNotes": {
+    "tr": "İlk sürüm.",
+    "en": "First release."
+  },
+  "author": {
+    "name": "Berkay Tikenoğlu",
+    "url": "https://berkaytikenoglu.com"
+  },
+  "category": "feedback",
+  "icon": "Inbox",
+  "migrations": [
+    "001_tables.sql"
+  ],
+  "tables": [
+    {
+      "name": "contact_messages",
+      "label": {
+        "tr": "Mesaj"
+      },
+      "labelPlural": {
+        "tr": "Mesajlar"
+      },
+      "titleField": "name",
+      "defaultSort": {
+        "field": "created_at",
+        "order": "desc"
+      },
+      "fields": [
+        {
+          "key": "id",
+          "label": {
+            "tr": "ID"
+          },
+          "type": "uuid",
+          "readonly": true
+        },
+        {
+          "key": "name",
+          "label": {
+            "tr": "Ad"
+          },
+          "type": "text",
+          "required": true,
+          "max": 120,
+          "filterable": true
+        },
+        {
+          "key": "email",
+          "label": {
+            "tr": "E-posta"
+          },
+          "type": "email",
+          "required": true,
+          "max": 200,
+          "filterable": true
+        },
+        {
+          "key": "subject",
+          "label": {
+            "tr": "Konu"
+          },
+          "type": "text",
+          "max": 200
+        },
+        {
+          "key": "message",
+          "label": {
+            "tr": "Mesaj"
+          },
+          "type": "textarea",
+          "required": true,
+          "max": 5000
+        },
+        {
+          "key": "project_slug",
+          "label": {
+            "tr": "Proje kimliği"
+          },
+          "type": "text",
+          "max": 80,
+          "filterable": true
+        },
+        {
+          "key": "project_title",
+          "label": {
+            "tr": "Proje"
+          },
+          "type": "text",
+          "max": 200,
+          "filterable": true
+        },
+        {
+          "key": "is_read",
+          "label": {
+            "tr": "Okundu"
+          },
+          "type": "boolean",
+          "readonly": true,
+          "filterable": true
+        },
+        {
+          "key": "created_at",
+          "label": {
+            "tr": "Tarih"
+          },
+          "type": "datetime",
+          "readonly": true,
+          "sortable": true
+        }
+      ],
+      "api": {
+        "operations": [
+          "create"
+        ]
+      }
+    },
+    {
+      "name": "feedbacks",
+      "label": {
+        "tr": "Geri bildirim"
+      },
+      "labelPlural": {
+        "tr": "Geri bildirimler"
+      },
+      "titleField": "comment",
+      "defaultSort": {
+        "field": "created_at",
+        "order": "desc"
+      },
+      "fields": [
+        {
+          "key": "id",
+          "label": {
+            "tr": "ID"
+          },
+          "type": "uuid",
+          "readonly": true
+        },
+        {
+          "key": "user_name",
+          "label": {
+            "tr": "Ad"
+          },
+          "type": "text",
+          "max": 120
+        },
+        {
+          "key": "user_email",
+          "label": {
+            "tr": "E-posta"
+          },
+          "type": "email",
+          "max": 200
+        },
+        {
+          "key": "rating",
+          "label": {
+            "tr": "Puan"
+          },
+          "type": "integer",
+          "min": 1,
+          "max": 5,
+          "filterable": true,
+          "sortable": true
+        },
+        {
+          "key": "comment",
+          "label": {
+            "tr": "Yorum"
+          },
+          "type": "textarea",
+          "required": true,
+          "max": 3000
+        },
+        {
+          "key": "page_url",
+          "label": {
+            "tr": "Sayfa"
+          },
+          "type": "text",
+          "max": 300
+        },
+        {
+          "key": "project_slug",
+          "label": {
+            "tr": "Proje kimliği"
+          },
+          "type": "text",
+          "max": 80,
+          "filterable": true
+        },
+        {
+          "key": "project_title",
+          "label": {
+            "tr": "Proje"
+          },
+          "type": "text",
+          "max": 200,
+          "filterable": true
+        },
+        {
+          "key": "is_approved",
+          "label": {
+            "tr": "Onaylı"
+          },
+          "type": "boolean",
+          "readonly": true,
+          "filterable": true
+        },
+        {
+          "key": "created_at",
+          "label": {
+            "tr": "Tarih"
+          },
+          "type": "datetime",
+          "readonly": true,
+          "sortable": true
+        }
+      ],
+      "api": {
+        "operations": [
+          "create"
+        ]
+      }
+    }
+  ],
+  "menu": [
+    {
+      "label": {
+        "tr": "Mesajlar"
+      },
+      "icon": "Inbox",
+      "page": "messages"
+    },
+    {
+      "label": {
+        "tr": "Geri Bildirimler"
+      },
+      "icon": "Star",
+      "page": "feedbacks"
+    }
+  ],
+  "pages": {
+    "messages": {
+      "type": "table",
+      "table": "contact_messages",
+      "columns": [
+        "name",
+        "email",
+        "subject",
+        "project_title",
+        "is_read",
+        "created_at"
+      ],
+      "filters": [
+        "is_read",
+        "project_title"
+      ],
+      "search": [
+        "name",
+        "email",
+        "subject",
+        "message"
+      ],
+      "actions": {
+        "row": [
+          {
+            "label": {
+              "tr": "Aç"
+            },
+            "page": "message-detail"
+          },
+          {
+            "label": {
+              "tr": "Okundu işaretle"
+            },
+            "action": "set",
+            "values": {
+              "is_read": true
+            },
+            "when": {
+              "is_read": false
+            }
+          },
+          {
+            "label": {
+              "tr": "Okunmadı işaretle"
+            },
+            "action": "set",
+            "values": {
+              "is_read": false
+            },
+            "when": {
+              "is_read": true
+            }
+          },
+          {
+            "label": {
+              "tr": "Sil"
+            },
+            "action": "delete",
+            "confirm": true,
+            "variant": "danger"
+          }
+        ]
+      }
+    },
+    "message-detail": {
+      "type": "detail",
+      "table": "contact_messages",
+      "fields": [
+        "name",
+        "email",
+        "subject",
+        "project_title",
+        "message",
+        "is_read",
+        "created_at"
+      ]
+    },
+    "feedbacks": {
+      "type": "table",
+      "table": "feedbacks",
+      "columns": [
+        "user_name",
+        "rating",
+        "comment",
+        "project_title",
+        "is_approved",
+        "created_at"
+      ],
+      "filters": [
+        "rating",
+        "is_approved",
+        "project_title"
+      ],
+      "search": [
+        "user_name",
+        "comment"
+      ],
+      "actions": {
+        "row": [
+          {
+            "label": {
+              "tr": "Gizle"
+            },
+            "action": "set",
+            "values": {
+              "is_approved": false
+            },
+            "when": {
+              "is_approved": true
+            }
+          },
+          {
+            "label": {
+              "tr": "Onayla"
+            },
+            "action": "set",
+            "values": {
+              "is_approved": true
+            },
+            "when": {
+              "is_approved": false
+            }
+          },
+          {
+            "label": {
+              "tr": "Sil"
+            },
+            "action": "delete",
+            "confirm": true,
+            "variant": "danger"
+          }
+        ]
+      }
+    }
+  }
+}

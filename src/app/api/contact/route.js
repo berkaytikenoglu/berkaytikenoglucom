@@ -1,39 +1,29 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '../../../lib/prisma';
+import { phatsaInsert, PORTFOLIO } from '../../../lib/phatsa';
 
-export const dynamic = 'force-dynamic';
-
-// Mesaj Gönderme (Public)
 export async function POST(request) {
   try {
-    const body = await request.json();
-    const { name, email, subject, message, projectId, projectTitle } = body;
+    const { name, email, subject, message, projectId, projectTitle } = await request.json();
 
-    if (!name || !email || !message) {
+    if (!name?.trim() || !email?.trim() || !message?.trim()) {
       return NextResponse.json(
         { success: false, error: 'Lütfen isim, e-posta ve mesaj alanlarını doldurun.' },
         { status: 400 }
       );
     }
 
-    const newMessage = await prisma.contactMessage.create({
-      data: {
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-        subject: subject?.trim() || 'İletişim Talebi',
-        message: message.trim(),
-        projectId: projectId && projectId !== 'general' ? projectId : null,
-        projectTitle: projectTitle?.trim() || 'Genel Konu',
-      },
-      include: {
-        project: true,
-      },
+    await phatsaInsert(`${PORTFOLIO}/contact_messages`, {
+      name: name.trim().slice(0, 120),
+      email: email.trim().toLowerCase().slice(0, 200),
+      subject: subject?.trim().slice(0, 200) || 'İletişim Talebi',
+      message: message.trim().slice(0, 5000),
+      project_slug: projectId && projectId !== 'general' ? String(projectId).slice(0, 80) : null,
+      project_title: projectTitle?.trim().slice(0, 200) || 'Genel Konu',
     });
 
     return NextResponse.json({
       success: true,
       message: 'Mesajınız başarıyla iletildi. En kısa sürede dönüş yapılacaktır.',
-      data: newMessage,
     });
   } catch (error) {
     console.error('Contact submit error:', error);
@@ -41,23 +31,5 @@ export async function POST(request) {
       { success: false, error: 'Mesaj gönderilirken bir hata oluştu.' },
       { status: 500 }
     );
-  }
-}
-
-// Mesajları Listeleme (Admin)
-export async function GET() {
-  try {
-    const messages = await prisma.contactMessage.findMany({
-      orderBy: { createdAt: 'desc' },
-      include: { project: true },
-    });
-
-    return NextResponse.json({
-      success: true,
-      data: messages,
-    });
-  } catch (error) {
-    console.error('Contact list error:', error);
-    return NextResponse.json({ success: false, data: [] }, { status: 500 });
   }
 }

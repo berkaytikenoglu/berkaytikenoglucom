@@ -4,7 +4,7 @@ import React from "react";
 export default function Footer() {
   return (
     <footer id="contact" className="py-16 md:py-24 text-center border-t border-white/5">
-      <h2 className="text-3xl md:text-5xl lg:text-7xl font-black mb-10 tracking-tighter uppercase px-4 leading-tight">
+      <h2 className="text-3xl md:text-5xl lg:text-5xl font-black mb-10 tracking-tighter uppercase px-4 leading-tight">
         Bir Sonraki Büyük <br /> Projeyi <span className="text-blue-500">Birlikte Başlatalım</span>
       </h2>
       <div className="flex flex-wrap justify-center gap-6 md:gap-10 mb-12 md:mb-16">

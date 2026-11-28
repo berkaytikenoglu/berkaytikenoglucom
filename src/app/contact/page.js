@@ -1,7 +1,5 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
 import { motion } from "framer-motion";
 import { Mail, Send, Star, MessageSquare, CheckCircle2, AlertCircle, Loader2, Sparkles, Layers, Globe, Code2 } from "lucide-react";
 
@@ -131,7 +129,7 @@ export default function ContactPage() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        setFeedbackSuccess("Değerli geri bildiriminiz için teşekkürler! Veritabanına kaydedildi.");
+        setFeedbackSuccess("Değerli geri bildiriminiz için teşekkürler!");
         setFeedbackData({
           userName: "",
           userEmail: "",
@@ -151,15 +149,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="relative z-10 min-h-screen px-6 md:px-12 lg:px-24">
-      {/* Background Glows */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-blue-600/10 rounded-full blur-[150px]"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-teal-600/5 rounded-full blur-[150px]"></div>
-      </div>
-
-      <Header />
-
+    <>
       {/* Hero Section */}
       <section className="pt-24 pb-16">
         <motion.div
@@ -171,7 +161,7 @@ export default function ContactPage() {
             <Sparkles size={14} />
             <span>İletişim & İş Birliği</span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none mb-6">
+          <h1 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none mb-6">
             Birlikte <span className="text-blue-500 italic">İnşa Edelim</span>
           </h1>
           <p className="text-white/50 text-lg md:text-xl font-medium">
@@ -184,10 +174,10 @@ export default function ContactPage() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="lg:col-span-7 glass p-8 md:p-12 rounded-[2.5rem] border border-white/10 relative overflow-hidden"
+            className="lg:col-span-7 glass p-8 md:p-12 rounded-[1.75rem] border border-white/10 relative overflow-hidden"
           >
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-2">Mesaj Gönderin</h2>
-            <p className="text-white/40 text-sm font-medium mb-8">Doğrudan yönetici paneline ve e-postama iletilir.</p>
+            <h2 className="text-2xl md:text-xl font-black uppercase tracking-tight mb-2">Mesaj Gönderin</h2>
+            <p className="text-white/40 text-sm font-medium mb-8">Mesajınız doğrudan bana ulaşır.</p>
 
             {contactError && (
               <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center gap-3 text-red-400 text-sm font-semibold">
@@ -314,12 +304,12 @@ export default function ContactPage() {
             className="lg:col-span-5 space-y-8"
           >
             {/* Quick Feedback Card with Project Selection Box */}
-            <div className="glass p-8 rounded-[2.5rem] border border-white/10 relative overflow-hidden">
+            <div className="glass p-8 rounded-[1.75rem] border border-white/10 relative overflow-hidden">
               <div className="flex items-center gap-3 mb-2">
                 <Star size={20} className="text-yellow-400" />
                 <h3 className="text-xl font-black uppercase tracking-tight">Geri Bildirim Paylaş</h3>
               </div>
-              <p className="text-white/40 text-xs font-medium mb-6">Deneyiminizi ve proje bazlı görüşlerinizi doğrudan veritabanına iletin.</p>
+              <p className="text-white/40 text-xs font-medium mb-6">Deneyiminizi ve proje bazlı görüşlerinizi paylaşın.</p>
 
               {feedbackSuccess && (
                 <div className="mb-4 p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-bold">
@@ -417,7 +407,7 @@ export default function ContactPage() {
             </div>
 
             {/* Direct Info Card */}
-            <div className="glass p-8 rounded-[2.5rem] border border-white/10 space-y-4 text-sm font-medium">
+            <div className="glass p-8 rounded-[1.75rem] border border-white/10 space-y-4 text-sm font-medium">
               <div className="flex items-center gap-4 text-white/80">
                 <div className="p-3 glass rounded-xl text-blue-400"><Mail size={18} /></div>
                 <div>
@@ -438,7 +428,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+    </>
   );
 }

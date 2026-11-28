@@ -1,10 +1,13 @@
 import "./globals.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 export const metadata = {
-  title: "Berkay Tikenoğlu | Yazılım Mühendisi & Sistem Mimarı",
+  title: "Berkay Tikenoğlu | Computer Engineer · Full-Stack & DevOps",
   description: "Berkay Tikenoğlu'nun profesyonel portföyü. GOP Yoklama App ve ikonik projeler.",
 };
 
+// Site shell: every page (including 404) gets the same background, width, header and footer from here.
 export default function RootLayout({ children }) {
   return (
     <html lang="tr">
@@ -13,11 +16,13 @@ export default function RootLayout({ children }) {
       </head>
       <body className="bg-background overflow-x-hidden antialiased font-['Plus_Jakarta_Sans',sans-serif]">
         <div className="fixed inset-0 pointer-events-none z-0">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-slow-pulse"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 rounded-full blur-[120px] animate-slow-pulse" style={{ animationDelay: '2s' }}></div>
+          <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-blue-600/10 rounded-full blur-[150px] animate-slow-pulse"></div>
+          <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-teal-600/5 rounded-full blur-[150px] animate-slow-pulse" style={{ animationDelay: "4s" }}></div>
         </div>
-        <div className="relative z-10">
-          {children}
+        <div className="relative z-10 min-h-screen w-full max-w-6xl mx-auto px-5 md:px-8 flex flex-col">
+          <Header />
+          <main className="flex-grow flex flex-col">{children}</main>
+          <Footer />
         </div>
       </body>
     </html>

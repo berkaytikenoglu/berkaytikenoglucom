@@ -3,20 +3,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Calendar, User, ArrowLeft, Clock, Share2, Bookmark } from "lucide-react";
 import Link from "next/link";
-import Header from "./Header";
-import Footer from "./Footer";
 
 export default function BlogPostClient({ post }) {
   return (
-    <main className="relative z-10 min-h-screen px-6 md:px-12 lg:px-24">
-      {/* Dynamic Background */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-blue-600/10 rounded-full blur-[150px]"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-teal-600/5 rounded-full blur-[150px]"></div>
-      </div>
-
-      <Header />
-
+    <>
       <article className="pt-12 pb-32 max-w-5xl mx-auto">
         {/* Back Link */}
         <motion.div 
@@ -40,10 +30,10 @@ export default function BlogPostClient({ post }) {
               <span className={`w-12 h-[3px] bg-blue-600 glow-blue`}></span>
               {post.category}
             </div>
-            <h1 className="text-5xl md:text-7xl font-black mb-8 tracking-tighter leading-tight uppercase">
+            <h1 className="text-4xl md:text-5xl font-black mb-8 tracking-tighter leading-tight uppercase">
               {post.title}
             </h1>
-            <p className="text-white/50 text-xl md:text-2xl font-medium mb-10 leading-relaxed max-w-4xl italic border-l-4 border-blue-500 pl-8">
+            <p className="text-white/50 text-lg md:text-xl font-medium mb-10 leading-relaxed max-w-4xl italic border-l-4 border-blue-500 pl-8">
               {post.subtitle}
             </p>
 
@@ -73,9 +63,9 @@ export default function BlogPostClient({ post }) {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3 }}
-          className="relative h-[400px] md:h-[600px] w-full rounded-[3rem] overflow-hidden mb-20 glass border border-white/10 shadow-2xl"
+          className="relative h-[400px] md:h-[600px] w-full rounded-[2rem] overflow-hidden mb-20 glass border border-white/10 shadow-2xl"
         >
-          <img src={post.image} alt={post.title} className="w-full h-full object-cover opacity-80" />
+          {post.image && <img src={post.image} alt={post.title} className="w-full h-full object-cover opacity-80" />}
         </motion.div>
 
         {/* Content Section */}
@@ -107,7 +97,6 @@ export default function BlogPostClient({ post }) {
         </div>
       </article>
 
-      <Footer />
-    </main>
+    </>
   );
 }

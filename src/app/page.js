@@ -1,28 +1,18 @@
 "use client";
 import React from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="relative z-10 min-h-screen px-6 md:px-12 lg:px-24 flex flex-col justify-between">
-      {/* Dynamic Background */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-blue-600/10 rounded-full blur-[150px] animate-slow-pulse"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-teal-600/5 rounded-full blur-[150px] animate-slow-pulse" style={{ animationDelay: '4s' }}></div>
-      </div>
-
-      <Header />
-
+    <>
       {/* Hero Section - Refined for Landing */}
       <section className="flex-grow flex flex-col items-center justify-center text-center relative py-20">
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-5xl md:text-7xl lg:text-[10rem] font-black mb-10 tracking-tighter leading-[0.9] lg:max-w-6xl"
+          className="text-4xl md:text-6xl lg:text-7xl font-black mb-10 tracking-tighter leading-[0.9] lg:max-w-6xl"
         >
           Kodla <br /> 
           <span className="text-gradient">Dünyayı Şekillendir</span>
@@ -32,7 +22,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
-          className="text-white/50 text-lg md:text-xl lg:text-3xl max-w-4xl mb-12 lg:mb-16 leading-tight font-medium tracking-tight px-4"
+          className="text-white/50 text-lg md:text-xl lg:text-2xl max-w-4xl mb-12 lg:mb-16 leading-tight font-medium tracking-tight px-4"
         >
           Sınırları zorlayan projeler, hatasız mimariler ve kullanıcıyı büyüleyen deneyimler. 
           Geleceği sadece beklemiyorum, onu her satırda yeniden inşa ediyorum.
@@ -71,7 +61,6 @@ export default function Home() {
         ))}
       </section>
 
-      <Footer />
-    </main>
+    </>
   );
 }

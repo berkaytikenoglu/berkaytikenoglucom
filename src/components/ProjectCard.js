@@ -3,9 +3,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ExternalLink, ArrowRight } from "lucide-react";
 
-export default function ProjectCard({ tag, title, desc, techs, color, image, link }) {
+export default function ProjectCard({ slug, tag, title, desc, techs, color, image, link }) {
   const accentColor = color === "blue" ? "text-blue-500" : "text-teal-400";
   const borderColor = color === "blue" ? "bg-blue-600" : "bg-teal-500";
   const glowClass = color === "blue" ? "glow-blue" : "glow-teal";
@@ -13,7 +14,7 @@ export default function ProjectCard({ tag, title, desc, techs, color, image, lin
   return (
     <motion.div 
       whileHover={{ y: -10 }}
-      className={`glass-hover glass p-0 rounded-[2.5rem] lg:rounded-[3.5rem] relative overflow-hidden group cursor-default transition-all duration-500 hover:border-white/20 flex flex-col h-full`}
+      className={`glass-hover glass p-0 rounded-[1.75rem] lg:rounded-[2rem] relative overflow-hidden group cursor-default transition-all duration-500 hover:border-white/20 flex flex-col h-full`}
     >
       {/* Image Section */}
       <div className="relative h-48 lg:h-56 w-full overflow-hidden">
@@ -39,7 +40,7 @@ export default function ProjectCard({ tag, title, desc, techs, color, image, lin
       </div>
 
       <div className="p-6 lg:p-8 flex flex-col flex-grow relative">
-        <h3 className="text-2xl lg:text-3xl font-black mb-4 lg:mb-6 tracking-tighter uppercase whitespace-normal leading-[1.1] z-10">{title}</h3>
+        <h3 className="text-xl lg:text-2xl font-black mb-4 lg:mb-6 tracking-tighter uppercase whitespace-normal leading-[1.1] z-10">{title}</h3>
         <p className="text-white/50 mb-6 lg:mb-8 text-sm lg:text-base leading-relaxed font-medium line-clamp-4 group-hover:text-white/80 transition-colors z-10">{desc}</p>
         
         <div className="mt-auto z-10">
@@ -51,8 +52,16 @@ export default function ProjectCard({ tag, title, desc, techs, color, image, lin
             ))}
           </div>
 
+          {slug && (
+            <Link
+              href={`/projects/${slug}`}
+              className="inline-flex items-center gap-2 px-6 py-3 mb-3 bg-blue-600 hover:bg-blue-700 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all no-underline text-white w-full justify-center"
+            >
+              Detayları İncele <ArrowRight size={14} />
+            </Link>
+          )}
           {link && (
-            <a 
+            <a
               href={link.startsWith('http') ? link : `https://${link}`} 
               target="_blank" 
               rel="noopener noreferrer"

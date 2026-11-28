@@ -1,22 +1,4 @@
-version: '3.8'
-
 services:
-  # PostgreSQL Veritabanı (Tamamen izole, dışarıya port açmaz)
-  postgres:
-    image: postgres:16-alpine
-    restart: always
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres123}
-      POSTGRES_DB: ${POSTGRES_DB:-berkaytikenoglu_db}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-berkaytikenoglu_db}"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-
   # Next.js Web Uygulaması (Dışarıya doğrudan host portu açmaz, Coolify domain yönlendirmesiyle çalışır)
   web:
     build:
@@ -25,14 +7,6 @@ services:
     restart: always
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres123}@postgres:5432/${POSTGRES_DB:-berkaytikenoglu_db}?schema=public
-      JWT_SECRET: ${JWT_SECRET:-berkaytikenoglu_jwt_secret_coolify_key}
       PORT: 3000
-    command: sh -c "npx prisma db push && node prisma/seed.js && npm start"
-    depends_on:
-      postgres:
-        condition: service_healthy
-
-volumes:
-  postgres_data:
-    driver: local
+      PHATSA_URL: ${PHATSA_URL}
+      PHATSA_SECRET_KEY: ${PHATSA_SECRET_KEY}
